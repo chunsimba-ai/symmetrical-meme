@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="정화님 비서실" />
+  <title>심바 본부 · 정화 님 피클 회의실</title>
+  <style>
+    :root {
+      --bg: #f6f2ff;
+      --panel: #ffffff;
+      --accent: #7c5cff;
+      --accent-soft: #ede7ff;
+      --text: #2a2438;
+      --muted: #7b728e;
+      --border: #e5dcf7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+      gap: 10px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(124, 92, 255, 0.08);
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9275ff, #6b48ff);
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(107, 72, 255, 0.25);
+    }
+    .title-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .title-text p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .stage-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      background: #fdfcff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.08);
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: manipulation;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .btn {
+      border: 1.5px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(124, 92, 255, 0.28);
+    }
+    .info-card {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 66px;
+    }
+    .info-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .info-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .info-body {
+      min-width: 0;
+    }
+    .info-name {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .info-msg {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ticker {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .ticker::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-wrap">
+        <div class="badge">ㅅ</div>
+        <div class="title-text">
+          <h1>정화 님 피클 회의실</h1>
+          <p id="clockText">심바 본부 · 오늘도 열일 중</p>
+        </div>
+      </div>
+      <div class="status-pill" id="modeBadge">💼 업무 모드</div>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="office"></canvas>
+    </div>
+
+    <div class="controls">
+      <button class="btn active" id="btnWork" onclick="setMode('work')">💼 자리 업무</button>
+      <button class="btn" id="btnMeeting" onclick="setMode('meeting')">🪑 회의 소집</button>
+      <button class="btn" id="btnSnack" onclick="setMode('snack')">🐟 간식 타임</button>
+    </div>
+
+    <div class="ticker" id="agentChips"></div>
+
+    <div class="info-card" id="infoCard">
+      <div class="info-left">
+        <div class="info-avatar" id="infoAvatar">🐱</div>
+        <div class="info-body">
+          <div class="info-name">
+            <span id="infoName">심바</span>
+            <span class="info-role" id="infoRole">총괄 반장</span>
+          </div>
+          <p class="info-msg" id="infoMsg">캐릭터를 터치하면 지금 무슨 일을 하는지 알려드려요!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('office');
+    const ctx = canvas.getContext('2d');
+
+    let W = 400, H = 500, dpr = 1;
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width;
+      H = rect.height;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let mode = 'work'; // 'work' | 'meeting' | 'snack'
+    let selectedId = 'simba';
+    let tick = 0;
+
+    // 5명의 귀여운 동물 비서 캐릭터 (정화 님 실제 생활/업무 반영!)
+    const agents = [
+      {
+        id: 'simba',
+        name: '심바',
+        emoji: '🐱',
+        species: 'cat',
+        color: '#8b6eff',
+        earInner: '#f4b6d2',
+        role: '총괄 반장',
+        deskPos: { rx: 0.50, ry: 0.24 },
+        meetPos: { rx: 0.50, ry: 0.43 },
+        snackPos: { rx: 0.24, ry: 0.80 },
+        lines: {
+          work: ['정화 님 오늘 일정 체크 중!', '오늘 15시 쿠팡 리뷰 잊지 않았어요', '두낫콜 완료! 이제 스팸 줄어들 거예요'],
+          meeting: ['자, 다들 오늘 브리핑 시작합시다!', '정화 님 편하게 계시게 우리가 다 챙겨요!'],
+          snack: ['잠깐 쉬고 커피 한 잔~ ☕', '오늘도 수고 많으셨어요!']
+        }
+      },
+      {
+        id: 'owl',
+        name: '모닝 부엉이',
+        emoji: '🦉',
+        species: 'owl',
+        color: '#8d6e63',
+        earInner: '#ffe0b2',
+        role: '아침 브리핑·운세',
+        deskPos: { rx: 0.20, ry: 0.28 },
+        meetPos: { rx: 0.34, ry: 0.50 },
+        snackPos: { rx: 0.42, ry: 0.83 },
+        lines: {
+          work: ['부산 날씨 맑음! 일교차 14도 체크', '오늘 원숭이띠 귀인운 좋아요 ✨', '내일 아침 8시 브리핑 준비 중!'],
+          meeting: ['내일 아침 날씨도 미리 훑어뒀습니다!', '타로 카드 마법사 뽑아드렸죠 🃏'],
+          snack: ['따뜻한 유자차 한 잔 마셔야지 🍵', '밤새 안 춥게 외투 꼭 챙기세요']
+        }
+      },
+      {
+        id: 'rabbit',
+        name: '리뷰 토끼',
+        emoji: '🐰',
+        species: 'rabbit',
+        color: '#ff9ebb',
+        earInner: '#ffd6e5',
+        role: '리뷰 대필 작가',
+        deskPos: { rx: 0.80, ry: 0.28 },
+        meetPos: { rx: 0.66, ry: 0.50 },
+        snackPos: { rx: 0.58, ry: 0.82 },
+        lines: {
+          work: ['장문 800자 꿀팁 리뷰 작성 중 ✍️', '쿠팡 리뷰 2만점 돌파! 뿌듯해요', '오후 3시 7회차 후보 고르는 중!'],
+          meeting: ['단점까지 솔직히 써야 도움이 됐다 눌러요!', '오늘 3시에 5건 시간차로 올릴게요'],
+          snack: ['당근 케이크 타임 🥕🍰', '타자 치다 손목 한번 털어주기!']
+        }
+      },
+      {
+        id: 'bear',
+        name: '쇼츠 곰돌이',
+        emoji: '🐻',
+        species: 'bear',
+        color: '#c98a5b',
+        earInner: '#f5d2b3',
+        role: '이슈 예능 쇼츠',
+        deskPos: { rx: 0.20, ry: 0.69 },
+        meetPos: { rx: 0.37, ry: 0.61 },
+        snackPos: { rx: 0.74, ry: 0.80 },
+        lines: {
+          work: ['오늘 10시 깡촌캉스2 픽 완료! 🎬', '456만 뷰 급상승 클립 자막 따는 중', '캡컷 상단 카피 3종 다듬는 중!'],
+          meeting: ['요즘 유재석×이상이 케미가 완전 대세예요!', '영상 올려주시면 9:16 바로 잘라드릴게요'],
+          snack: ['꿀떡 한 입 먹고 편집해야지 🍯', '재밌는 예능 또 뜨면 바로 물어올게요']
+        }
+      },
+      {
+        id: 'kitten',
+        name: '냥집사 아기냥',
+        emoji: '🐈',
+        species: 'kitten',
+        color: '#f5b95b',
+        earInner: '#ffe5c4',
+        role: '냥이 용품 관리',
+        deskPos: { rx: 0.80, ry: 0.69 },
+        meetPos: { rx: 0.63, ry: 0.61 },
+        snackPos: { rx: 0.84, ry: 0.84 },
+        lines: {
+          work: ['두부모래·북어트릿 장바구니 대기 중 🐾', '북어트릿 420원 더 내려간 거 포착!', '냥이 사료 떨어질 틈 없이 체크!'],
+          meeting: ['두부모래 쿠폰 적용가 18,500원 대기 중이에요!', '트릿 오늘 10시 전이면 당일 도착인데~'],
+          snack: ['냐옹~ 북어 트릿 냄새 난다 🐟', '캣타워 위에서 낮잠 5분만... 💤']
+        }
+      }
+    ];
+
+    agents.forEach((a, i) => {
+      a.x = W * a.deskPos.rx;
+      a.y = H * a.deskPos.ry;
+      a.tx = a.x;
+      a.ty = a.y;
+      a.bobOffset = i * 1.4;
+      a.msgIndex = 0;
+      a.bubble = a.lines.work[0];
+      a.bubbleTimer = 180 + i * 40;
+    });
+
+    // 하단 칩 렌더링
+    const chipsEl = document.getElementById('agentChips');
+    function renderChips() {
+      chipsEl.innerHTML = agents.map(a =>
+        `<button class="chip ${a.id === selectedId ? 'selected' : ''}" onclick="selectAgent('${a.id}')">${a.emoji} ${a.name}</button>`
+      ).join('');
+    }
+    renderChips();
+
+    function updateInfoCard() {
+      const a = agents.find(x => x.id === selectedId) || agents[0];
+      document.getElementById('infoAvatar').textContent = a.emoji;
+      document.getElementById('infoName').textContent = a.name;
+      document.getElementById('infoRole').textContent = a.role;
+      document.getElementById('infoMsg').textContent = a.bubble;
+    }
+
+    function selectAgent(id) {
+      selectedId = id;
+      const a = agents.find(x => x.id === id);
+      if (a) {
+        const list = a.lines[mode];
+        a.msgIndex = (a.msgIndex + 1) % list.length;
+        a.bubble = list[a.msgIndex];
+        a.bubbleTimer = 260;
+      }
+      renderChips();
+      updateInfoCard();
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      document.getElementById('btnWork').classList.toggle('active', mode === 'work');
+      document.getElementById('btnMeeting').classList.toggle('active', mode === 'meeting');
+      document.getElementById('btnSnack').classList.toggle('active', mode === 'snack');
+      const labels = {
+        work: '💼 업무 모드',
+        meeting: '🪑 회의 중',
+        snack: '🐟 간식 타임'
+      };
+      document.getElementById('modeBadge').textContent = labels[mode];
+      agents.forEach((a, idx) => {
+        const list = a.lines[mode];
+        a.bubble = list[0];
+        a.bubbleTimer = 220 + idx * 30;
+      });
+      updateInfoCard();
+    }
+
+    // 시계 업데이트
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clockText').textContent = `심바 본부 · ${hh}:${mm} 실시간 근무 중`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // 캔버스 터치 이벤트
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      let hit = null;
+      let minDist = 42;
+      agents.forEach(a => {
+        const d = Math.hypot(px - a.x, py - a.y);
+        if (d < minDist) {
+          minDist = d;
+          hit = a;
+        }
+      });
+      if (hit) {
+        selectAgent(hit.id);
+      }
+    });
+
+    // 그리기 유틸
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function drawFloor() {
+      // 따뜻한 마루/타일 배경
+      ctx.fillStyle = '#faf7ff';
+      ctx.fillRect(0, 0, W, H);
+
+      // 은은한 타일 그리드
+      ctx.strokeStyle = 'rgba(124, 92, 255, 0.06)';
+      ctx.lineWidth = 1;
+      const step = 28;
+      for (let x = 0; x < W; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // 상단 벽면 + 화이트보드
+      ctx.fillStyle = '#efe8ff';
+      ctx.fillRect(0, 0, W, 56);
+      ctx.fillStyle = '#e0d3fc';
+      ctx.fillRect(0, 54, W, 4);
+
+      // 화이트보드
+      const bw = Math.min(220, W * 0.56);
+      const bx = (W - bw) / 2;
+      ctx.fillStyle = '#ffffff';
+      roundRect(bx, 10, bw, 36, 8);
+      ctx.fill();
+      ctx.strokeStyle = '#c5b3f3';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#5c46a8';
+      ctx.font = 'bold 11px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('📋 오늘의 미션: 브리핑 · 쇼츠 · 쿠팡리뷰 7차', W / 2, 32);
+
+      // 화분 장식 (좌/우 상단)
+      drawPlant(26, 46);
+      drawPlant(W - 26, 46);
+
+      // 간식 & 캣타워 코너 (하단)
+      ctx.fillStyle = '#fff3e6';
+      roundRect(14, H - 72, W - 28, 58, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#f3d8bc';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#b47a44';
+      ctx.font = 'bold 10px -apple-system, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('☕ 카페 · 냥이 간식존', 26, H - 53);
+    }
+
+    function drawPlant(x, y) {
+      ctx.fillStyle = '#d98c5f';
+      roundRect(x - 10, y - 6, 20, 14, 4);
+      ctx.fill();
+      ctx.fillStyle = '#6ec287';
+      ctx.beginPath(); ctx.arc(x - 5, y - 11, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 5, y - 11, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#52ad6d';
+      ctx.beginPath(); ctx.arc(x, y - 16, 7, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawDesk(rx, ry, label) {
+      const x = W * rx;
+      const y = H * ry;
+      // 책상 그림자
+      ctx.fillStyle = 'rgba(124, 92, 255, 0.08)';
+      roundRect(x - 36, y + 6, 72, 30, 10);
+      ctx.fill();
+      // 책상 상판
+      ctx.fillStyle = '#fff6ea';
+      roundRect(x - 36, y - 4, 72, 30, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#e6cfb3';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // 노트북/모니터
+      ctx.fillStyle = '#4f446b';
+      roundRect(x - 13, y - 14, 26, 16, 4);
+      ctx.fill();
+      ctx.fillStyle = (tick % 60 < 30) ? '#b7f4ff' : '#d5c7ff';
+      roundRect(x - 10, y - 11, 20, 10, 2);
+      ctx.fill();
+
+      // 작은 커피잔
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x + 22, y + 7, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#8b5a2b';
+      ctx.beginPath(); ctx.arc(x + 22, y + 7, 2.8, 0, Math.PI * 2); ctx.fill();
+
+      if (label) {
+        ctx.fillStyle = '#8e84a8';
+        ctx.font = 'bold 9.5px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x, y + 36);
+      }
+    }
+
+    function drawMeetingTable() {
+      const cx = W * 0.50;
+      const cy = H * 0.52;
+      const tw = Math.min(164, W * 0.44);
+      const th = 72;
+
+      // 카펫
+      ctx.fillStyle = 'rgba(124, 92, 255, 0.07)';
+      roundRect(cx - tw * 0.68, cy - th * 0.85, tw * 1.36, th * 1.7, 28);
+      ctx.fill();
+
+      // 의자 5개 (테이블 주변)
+      const chairs = [
+        [cx, cy - th / 2 - 12],
+        [cx - tw * 0.36, cy - th / 2 + 6],
+        [cx + tw * 0.36, cy - th / 2 + 6],
+        [cx - tw * 0.30, cy + th / 2 + 12],
+        [cx + tw * 0.30, cy + th / 2 + 12]
+      ];
+      chairs.forEach(([chx, chy]) => {
+        ctx.fillStyle = '#d9ccff';
+        ctx.beginPath(); ctx.arc(chx, chy, 11, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 회의실 큰 책상 그림자
+      ctx.fillStyle = 'rgba(92, 70, 168, 0.12)';
+      roundRect(cx - tw / 2, cy - th / 2 + 6, tw, th, 22);
+      ctx.fill();
+
+      // 회의실 큰 책상
+      ctx.fillStyle = '#ffffff';
+      roundRect(cx - tw / 2, cy - th / 2, tw, th, 22);
+      ctx.fill();
+      ctx.strokeStyle = '#d4c4fb';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // 테이블 위 안건 서류 & 노트북
+      ctx.fillStyle = '#f4f0ff';
+      roundRect(cx - 22, cy - 14, 44, 28, 6);
+      ctx.fill();
+      ctx.fillStyle = '#7c5cff';
+      ctx.font = 'bold 10px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('회의실', cx, cy + 4);
+    }
+
+    function drawAnimal(a) {
+      const moving = Math.hypot(a.tx - a.x, a.ty - a.y) > 1.5;
+      const bob = moving
+        ? Math.abs(Math.sin(tick * 0.25 + a.bobOffset)) * 4
+        : Math.sin(tick * 0.08 + a.bobOffset) * 1.6;
+      const x = a.x;
+      const y = a.y - bob;
+
+      // 선택 표시 링
+      if (a.id === selectedId) {
+        ctx.strokeStyle = '#7c5cff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(a.x, a.y + 15, 19, 8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 바닥 그림자
+      ctx.fillStyle = 'rgba(42, 36, 56, 0.13)';
+      ctx.beginPath();
+      ctx.ellipse(a.x, a.y + 14, 14, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 귀 그리기 (종별)
+      ctx.fillStyle = a.color;
+      if (a.species === 'rabbit') {
+        // 토끼 긴 귀
+        roundRect(x - 10, y - 28, 7, 17, 4); ctx.fill();
+        roundRect(x + 3, y - 28, 7, 17, 4); ctx.fill();
+        ctx.fillStyle = a.earInner;
+        roundRect(x - 8, y - 25, 3, 11, 2); ctx.fill();
+        roundRect(x + 5, y - 25, 3, 11, 2); ctx.fill();
+      } else if (a.species === 'bear') {
+        // 곰돌이 둥근 귀
+        ctx.beginPath(); ctx.arc(x - 11, y - 13, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 11, y - 13, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = a.earInner;
+        ctx.beginPath(); ctx.arc(x - 11, y - 13, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 11, y - 13, 3, 0, Math.PI * 2); ctx.fill();
+      } else if (a.species === 'owl') {
+        // 부엉이 귀깃
+        ctx.beginPath();
+        ctx.moveTo(x - 13, y - 8); ctx.lineTo(x - 15, y - 19); ctx.lineTo(x - 5, y - 13); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x + 13, y - 8); ctx.lineTo(x + 15, y - 19); ctx.lineTo(x + 5, y - 13); ctx.fill();
+      } else {
+        // 고양이 뾰족 귀
+        ctx.beginPath();
+        ctx.moveTo(x - 13, y - 6); ctx.lineTo(x - 11, y - 20); ctx.lineTo(x - 2, y - 13); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x + 13, y - 6); ctx.lineTo(x + 11, y - 20); ctx.lineTo(x + 2, y - 13); ctx.fill();
+        ctx.fillStyle = a.earInner;
+        ctx.beginPath();
+        ctx.moveTo(x - 10, y - 8); ctx.lineTo(x - 9.5, y - 16); ctx.lineTo(x - 4, y - 11); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x + 10, y - 8); ctx.lineTo(x + 9.5, y - 16); ctx.lineTo(x + 4, y - 11); ctx.fill();
+      }
+
+      // 통통한 몸+머리 실루엣
+      ctx.fillStyle = a.color;
+      ctx.beginPath();
+      ctx.arc(x, y, 15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 볼터치
+      ctx.fillStyle = 'rgba(255, 140, 170, 0.45)';
+      ctx.beginPath(); ctx.arc(x - 8, y + 3, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 8, y + 3, 3, 0, Math.PI * 2); ctx.fill();
+
+      // 눈 (가끔 깜빡임)
+      const blink = ((tick + Math.floor(a.bobOffset * 20)) % 150) < 6;
+      ctx.fillStyle = '#251e35';
+      if (blink) {
+        ctx.fillRect(x - 7, y - 2, 4, 1.5);
+        ctx.fillRect(x + 3, y - 2, 4, 1.5);
+      } else {
+        ctx.beginPath(); ctx.arc(x - 5, y - 2, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 5, y - 2, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(x - 5.6, y - 2.7, 0.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 4.4, y - 2.7, 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 코/부리
+      if (a.species === 'owl') {
+        ctx.fillStyle = '#ffb300';
+        ctx.beginPath();
+        ctx.moveTo(x - 2.5, y + 1); ctx.lineTo(x + 2.5, y + 1); ctx.lineTo(x, y + 4.5); ctx.fill();
+      } else {
+        ctx.fillStyle = '#3b2e4a';
+        ctx.beginPath(); ctx.arc(x, y + 2, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 이름표
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      const tagW = ctx.measureText(a.name).width + 12;
+      roundRect(x - tagW / 2, a.y + 17, tagW, 15, 7);
+      ctx.fill();
+      ctx.fillStyle = '#3a2f56';
+      ctx.font = 'bold 9.5px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(a.name, x, a.y + 27.5);
+    }
+
+    function drawBubble(a) {
+      if (a.bubbleTimer <= 0 && a.id !== selectedId) return;
+      ctx.font = '600 10.5px -apple-system, sans-serif';
+      const padX = 9;
+      const text = a.bubble;
+      const tw = Math.min(185, ctx.measureText(text).width + padX * 2);
+      const bx = Math.max(8, Math.min(W - tw - 8, a.x - tw / 2));
+      const by = Math.max(8, a.y - 52);
+
+      ctx.fillStyle = a.id === selectedId ? '#7c5cff' : '#ffffff';
+      roundRect(bx, by, tw, 24, 10);
+      ctx.fill();
+      if (a.id !== selectedId) {
+        ctx.strokeStyle = '#dfd4f8';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = a.id === selectedId ? '#ffffff' : '#352c4d';
+      ctx.textAlign = 'left';
+      ctx.fillText(text, bx + padX, by + 15.5, tw - padX * 2);
+    }
+
+    function loop() {
+      tick++;
+      drawFloor();
+
+      // 개별 책상 5개 배치
+      drawDesk(0.50, 0.24, '총괄석');
+      drawDesk(0.20, 0.28, '브리핑석');
+      drawDesk(0.80, 0.28, '리뷰석');
+      drawDesk(0.20, 0.69, '쇼츠석');
+      drawDesk(0.80, 0.69, '냥이석');
+
+      // 중앙 회의실
+      drawMeetingTable();
+
+      // 캐릭터 위치 업데이트
+      agents.forEach(a => {
+        const target = mode === 'work' ? a.deskPos : (mode === 'meeting' ? a.meetPos : a.snackPos);
+        // 작업 모드에서도 살짝씩 돌아다니거나 꼼지락거리게!
+        if (tick % 240 === 0 && Math.random() < 0.45 && mode === 'work') {
+          a.tx = W * target.rx + (Math.random() - 0.5) * 26;
+          a.ty = H * target.ry + 22 + (Math.random() - 0.5) * 14;
+        } else if (mode !== 'work' || Math.hypot(a.tx - W * target.rx, a.ty - (H * target.ry + 22)) > 40) {
+          a.tx = W * target.rx;
+          a.ty = H * target.ry + (mode === 'work' ? 22 : 0);
+        }
+
+        a.x += (a.tx - a.x) * 0.06;
+        a.y += (a.ty - a.y) * 0.06;
+
+        if (a.bubbleTimer > 0) a.bubbleTimer--;
+        if (tick % 320 === 0 && Math.random() < 0.4) {
+          const list = a.lines[mode];
+          a.msgIndex = (a.msgIndex + 1) % list.length;
+          a.bubble = list[a.msgIndex];
+          a.bubbleTimer = 180;
+          if (a.id === selectedId) updateInfoCard();
+        }
+      });
+
+      // y좌표 순으로 정렬해서 겹침 자연스럽게 그리기
+      const sorted = [...agents].sort((a, b) => a.y - b.y);
+      sorted.forEach(drawAnimal);
+      sorted.forEach(drawBubble);
+
+      requestAnimationFrame(loop);
+    }
+
+    updateInfoCard();
+    loop();
+  </script>
+</body>
+</html>
