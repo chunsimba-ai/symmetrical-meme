@@ -1,0 +1,13 @@
+{
+  "updated": "11.30",
+  "headline": "리뷰 5건 예정 · 쇼츠 1편 완료",
+  "weather": "부산 3~17℃ 맑음",
+  "points": "20,785P",
+  "items": [
+    { "icon": "✍️", "label": "쿠팡 리뷰", "status": "15:00 · 5건" },
+    { "icon": "🎬", "label": "예능 쇼츠", "status": "깡촌캉스2 완료" },
+    { "icon": "🐱", "label": "냥이 용품", "status": "장바구니 2건" },
+    { "icon": "☀️", "label": "두낫콜", "status": "2종 차단 완료" }
+  ],
+  "url": "https://chunsimba-ai.github.io/symmetrical-meme/"
+}
