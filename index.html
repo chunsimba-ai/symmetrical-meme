@@ -67,14 +67,14 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #9878FA, #7152E0);
+      background: linear-gradient(145deg, #F7B955, #DD8529);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       font-weight: 800;
-      font-size: 20px;
-      box-shadow: 0 4px 12px rgba(113, 82, 224, 0.28);
+      font-size: 21px;
+      box-shadow: 0 4px 12px rgba(221, 133, 41, 0.28);
     }
 
     .brand-title {
@@ -172,12 +172,12 @@
     }
 
     .mini-siot {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 5px;
-      background: var(--purple);
+      background: #F4A63A;
       color: #fff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -628,7 +628,7 @@
   <div class="app">
     <header class="header">
       <div class="brand">
-        <div class="brand-icon">ㅅ</div>
+        <div class="brand-icon">🦁</div>
         <div class="brand-title">Simba Office</div>
       </div>
       <div class="live-pill">
@@ -640,9 +640,9 @@
     <!-- HOME TAB -->
     <main id="tab-home" class="tab-page active">
       <section class="hero-card" id="heroCard" title="눌러서 심바 멘트 바꾸기">
-        <img class="hero-img" src="./simba-hero.png" alt="심바 오피스 일러스트" />
+        <img class="hero-img" src="./simba-hero.png?v=2" alt="아기 사자 심바 오피스 일러스트" />
         <div class="hero-bubble">
-          <div class="bubble-who"><span class="mini-siot">ㅅ</span> 심바</div>
+          <div class="bubble-who"><span class="mini-siot">🦁</span> 심바</div>
           <div class="bubble-msg" id="heroMsg">
             오늘 리뷰 <span class="c-blue">5건</span> 예정, 쇼츠 <span class="c-orange">1편</span> 준비 끝!
           </div>
@@ -980,7 +980,7 @@
     let roomMode = 'work';
 
     const chars = [
-      { name: '심바', color: '#8A6BF4', ear: 'cat', desk: {x: 85, y: 76}, meet: {x: 165, y: 145}, snack: {x: 95, y: 242}, x: 85, y: 76, msg: '오늘도 열일 중!' },
+      { name: '심바', color: '#F6B94E', mane: '#D67F29', ear: 'lion', desk: {x: 85, y: 76}, meet: {x: 165, y: 145}, snack: {x: 95, y: 242}, x: 85, y: 76, msg: '오늘도 열일 중!' },
       { name: '부엉이', color: '#8C6E58', ear: 'owl', desk: {x: 210, y: 68}, meet: {x: 210, y: 122}, snack: {x: 165, y: 248}, x: 210, y: 68, msg: '부산 날씨 맑음!' },
       { name: '토끼', color: '#F08DA9', ear: 'rabbit', desk: {x: 335, y: 76}, meet: {x: 255, y: 145}, snack: {x: 245, y: 242}, x: 335, y: 76, msg: '리뷰 15시 출동!' },
       { name: '곰돌이', color: '#D69A5E', ear: 'bear', desk: {x: 85, y: 185}, meet: {x: 175, y: 185}, snack: {x: 315, y: 245}, x: 85, y: 185, msg: '쇼츠 대본 완료!' },
@@ -1061,9 +1061,19 @@
         ctx.ellipse(c.x, c.y + 15, 13, 5, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Ears
+        // Ears / Mane
         ctx.fillStyle = c.color;
-        if (c.ear === 'cat' || c.ear === 'owl') {
+        if (c.ear === 'lion') {
+          ctx.fillStyle = c.mane;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y + bob, 17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = c.color;
+          ctx.beginPath();
+          ctx.arc(c.x - 10, c.y - 12 + bob, 5, 0, Math.PI * 2);
+          ctx.arc(c.x + 10, c.y - 12 + bob, 5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (c.ear === 'cat' || c.ear === 'owl') {
           ctx.beginPath();
           ctx.moveTo(c.x - 11, c.y - 6 + bob); ctx.lineTo(c.x - 6, c.y - 20 + bob); ctx.lineTo(c.x - 1, c.y - 10 + bob);
           ctx.moveTo(c.x + 11, c.y - 6 + bob); ctx.lineTo(c.x + 6, c.y - 20 + bob); ctx.lineTo(c.x + 1, c.y - 10 + bob);
