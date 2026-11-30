@@ -651,19 +651,19 @@
 
       <section class="kpi-bar">
         <div class="kpi-item">
-          <div class="kpi-val c-green">5개</div>
+          <div class="kpi-val c-green" id="kpiRoutines">5개</div>
           <div class="kpi-lbl">정기 가동</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val">1편</div>
+          <div class="kpi-val" id="kpiShorts">1편</div>
           <div class="kpi-lbl">오늘 쇼츠</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val c-orange">5건</div>
+          <div class="kpi-val c-orange" id="kpiReviews">5건</div>
           <div class="kpi-lbl">리뷰 대기</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val c-purple">20,785P</div>
+          <div class="kpi-val c-purple" id="kpiPoints">20,785P</div>
           <div class="kpi-lbl">누적 적립</div>
         </div>
       </section>
@@ -887,7 +887,7 @@
   </div>
 
   <script>
-    // Live Date
+    // Live Date & Auto-Sync with status.json
     const now = new Date();
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
@@ -905,6 +905,48 @@
       spIdx = (spIdx + 1) % speeches.length;
       document.getElementById('heroMsg').innerHTML = speeches[spIdx];
     });
+
+    async function syncLiveStatus() {
+      try {
+        const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const d = await res.json();
+        if (d.updated) document.getElementById('liveDate').textContent = `LIVE · ${d.updated}`;
+        if (d.headline) {
+          speeches[0] = d.headline;
+          if (spIdx === 0) document.getElementById('heroMsg').textContent = d.headline;
+        }
+        if (d.points) document.getElementById('kpiPoints').textContent = d.points;
+        if (d.kpi) {
+          if (d.kpi.routines) document.getElementById('kpiRoutines').textContent = d.kpi.routines;
+          if (d.kpi.shorts) document.getElementById('kpiShorts').textContent = d.kpi.shorts;
+          if (d.kpi.reviews) document.getElementById('kpiReviews').textContent = d.kpi.reviews;
+        }
+        if (Array.isArray(d.items)) {
+          const cards = document.querySelectorAll('.grid-2x2 .mod-card');
+          d.items.slice(0, 4).forEach((it, idx) => {
+            const card = cards[idx];
+            if (!card) return;
+            const badge = card.querySelector('.mod-badge');
+            if (badge && it.status) badge.textContent = it.status;
+            if (it.row1) {
+              const r1 = card.querySelectorAll('.mini-row')[0];
+              if (r1) r1.innerHTML = `${it.row1}<span class="mini-sub">${it.sub1 || ''}</span>`;
+            }
+            if (it.row2) {
+              const r2 = card.querySelectorAll('.mini-row')[1];
+              if (r2) r2.innerHTML = `${it.row2}<span class="mini-sub">${it.sub2 || ''}</span>`;
+            }
+          });
+        }
+        if (d.details) {
+          Object.keys(d.details).forEach(k => {
+            if (DETAILS[k]) DETAILS[k] = { ...DETAILS[k], ...d.details[k] };
+          });
+        }
+      } catch (e) {}
+    }
+    syncLiveStatus();
 
     // Tab Switching
     function switchTab(name, btn) {
