@@ -927,6 +927,8 @@
           d.items.slice(0, 4).forEach((it, idx) => {
             const card = cards[idx];
             if (!card) return;
+            const titleEl = card.querySelector('.mod-title');
+            if (titleEl && it.icon && it.label) titleEl.textContent = `${it.icon} ${it.label}`;
             const badge = card.querySelector('.mod-badge');
             if (badge && it.status) badge.textContent = it.status;
             if (it.row1) {
