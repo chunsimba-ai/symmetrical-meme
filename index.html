@@ -812,9 +812,9 @@
       <div class="section-card">
         <div class="section-h">
           <span>📅 오늘의 심바 루틴</span>
-          <span style="font-size:12px;color:#7E756B;">11월 30일 (월)</span>
+          <span id="routineDate" style="font-size:12px;color:#7E756B;">12월 1일 (화)</span>
         </div>
-        <div class="sched-list">
+        <div class="sched-list" id="routineList">
           <div class="sched-item">
             <div class="sched-time">08:00</div>
             <div class="sched-info">
@@ -826,16 +826,8 @@
           <div class="sched-item">
             <div class="sched-time">10:00</div>
             <div class="sched-info">
-              <div class="sched-title">🎬 이슈 예능 쇼츠 준비</div>
-              <div class="sched-desc">깡촌캉스2 EP.2 세트 전달</div>
-            </div>
-            <span class="sched-state st-done">완료</span>
-          </div>
-          <div class="sched-item">
-            <div class="sched-time">15:00</div>
-            <div class="sched-info">
-              <div class="sched-title">✍️ 쿠팡 정기 리뷰 7회차</div>
-              <div class="sched-desc">장문 5건 시간차 순차 등록</div>
+              <div class="sched-title">🎬 이슈 예능 쇼츠 3편 준비</div>
+              <div class="sched-desc">구간 시간 포함 · 노션 대본함 자동 적재</div>
             </div>
             <span class="sched-state st-wait">예정</span>
           </div>
@@ -998,6 +990,25 @@
           Object.keys(d.details).forEach(k => {
             if (DETAILS[k]) DETAILS[k] = { ...DETAILS[k], ...d.details[k] };
           });
+        }
+        if (d.routineDate) {
+          const rd = document.getElementById('routineDate');
+          if (rd) rd.textContent = d.routineDate;
+        }
+        if (Array.isArray(d.routines)) {
+          const rl = document.getElementById('routineList');
+          if (rl) {
+            rl.innerHTML = d.routines.map(rt => `
+              <div class="sched-item">
+                <div class="sched-time">${rt.time}</div>
+                <div class="sched-info">
+                  <div class="sched-title">${rt.title}</div>
+                  <div class="sched-desc">${rt.desc}</div>
+                </div>
+                <span class="sched-state ${rt.style || 'st-wait'}">${rt.badge || '예정'}</span>
+              </div>
+            `).join('');
+          }
         }
         if (Array.isArray(d.calendar)) {
           const calEl = document.getElementById('calList');
