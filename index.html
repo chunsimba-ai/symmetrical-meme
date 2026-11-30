@@ -5,776 +5,1126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="정화님 비서실" />
-  <title>심바 본부 · 정화 님 피클 회의실</title>
+  <meta name="apple-mobile-web-app-title" content="Simba Office" />
+  <title>Simba Office · 정화 님 비서실</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f2ff;
-      --panel: #ffffff;
-      --accent: #7c5cff;
-      --accent-soft: #ede7ff;
-      --text: #2a2438;
-      --muted: #7b728e;
-      --border: #e5dcf7;
+      --bg: #F7F4EC;
+      --card-bg: #FFFFFF;
+      --text: #2A2520;
+      --text-sub: #7E756B;
+      --border: #EAE4D7;
+      --purple: #7B5CE6;
+      --purple-soft: #F1ECFE;
+      --green: #3A7D56;
+      --blue: #3478D6;
+      --orange: #D47A22;
+      --pink: #A3456E;
+      --shadow: 0 6px 20px rgba(48, 38, 24, 0.06);
+      --radius: 20px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-      overflow: hidden;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
     }
+
     .app {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      max-width: 560px;
+      max-width: 460px;
       margin: 0 auto;
-      padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
-      gap: 10px;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 92px);
     }
-    header {
+
+    /* Header */
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--panel);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 4px 14px rgba(124, 92, 255, 0.08);
+      margin-bottom: 14px;
+      padding: 2px 2px;
     }
-    .title-wrap {
+
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .badge {
-      width: 34px;
-      height: 34px;
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #9275ff, #6b48ff);
-      color: #fff;
-      font-weight: 800;
-      font-size: 17px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 3px 8px rgba(107, 72, 255, 0.25);
-    }
-    .title-text h1 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .title-text p {
-      margin: 2px 0 0;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .status-pill {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .stage-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 280px;
-      background: #fdfcff;
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.08);
-    }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: manipulation;
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .btn {
-      border: 1.5px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 11px 8px;
-      border-radius: 14px;
-      cursor: pointer;
+      background: linear-gradient(145deg, #9878FA, #7152E0);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn.active {
-      background: var(--accent);
       color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(124, 92, 255, 0.28);
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(113, 82, 224, 0.28);
     }
-    .info-card {
-      background: var(--panel);
-      border: 1.5px solid var(--border);
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #241F1A;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4D463F;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38B268;
+      box-shadow: 0 0 0 3px rgba(56, 178, 104, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.15); }
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #EDE4D3;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      aspect-ratio: 16 / 9.2;
+      cursor: pointer;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-bubble {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      max-width: 68%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 9px 13px;
+      box-shadow: 0 6px 18px rgba(42, 34, 22, 0.14);
+      transition: transform 0.18s ease;
+    }
+
+    .hero-card:active .hero-bubble {
+      transform: scale(0.97);
+    }
+
+    .hero-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 22px;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .bubble-who {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .mini-siot {
+      width: 15px;
+      height: 15px;
+      border-radius: 5px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bubble-msg {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #241F1A;
+      word-break: keep-all;
+    }
+
+    .c-blue { color: var(--blue); }
+    .c-orange { color: var(--orange); }
+    .c-purple { color: var(--purple); }
+    .c-green { color: var(--green); }
+
+    /* KPI Strip */
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 14px;
+      padding: 12px 4px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-item {
+      text-align: center;
+      position: relative;
+      padding: 0 4px;
+    }
+
+    .kpi-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: #EFEAE0;
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* 2x2 Module Grid */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mod-card {
+      border-radius: 20px;
+      padding: 14px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 176px;
+      box-shadow: var(--shadow);
+      border: 1px solid transparent;
+      transition: transform 0.16s ease;
+    }
+
+    .mod-card:active {
+      transform: scale(0.98);
+    }
+
+    .mod-pink { background: #FDF3F7; border-color: #F4DCE6; }
+    .mod-blue { background: #F1F7FE; border-color: #D8E8FA; }
+    .mod-green { background: #F1F9F4; border-color: #D6EBDE; }
+    .mod-gold { background: #FDF8EC; border-color: #F2E4C2; }
+
+    .mod-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      min-height: 66px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .info-left {
+
+    .mod-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .info-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .info-body {
-      min-width: 0;
-    }
-    .info-name {
-      font-size: 13px;
+      gap: 5px;
+      font-size: 14px;
       font-weight: 800;
+      color: #241F1A;
+      letter-spacing: -0.02em;
+    }
+
+    .mod-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      white-space: nowrap;
+    }
+
+    .mod-pink .mod-badge { color: #A3456E; }
+    .mod-blue .mod-badge { color: #2D6CC0; }
+    .mod-green .mod-badge { color: #2F704B; }
+    .mod-gold .mod-badge { color: #A4721E; }
+
+    .mod-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .mini-row {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #3D362F;
+      font-weight: 600;
+    }
+
+    .mini-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #847B71;
+      margin-top: 1px;
+    }
+
+    .mod-btn {
+      border: none;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-    .info-role {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .info-msg {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ticker {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .ticker::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--panel);
-      border: 1.5px solid var(--border);
-      color: var(--text);
+      justify-content: space-between;
       cursor: pointer;
     }
-    .chip.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
+
+    .mod-pink .mod-btn { background: #A24A72; }
+    .mod-blue .mod-btn { background: #3B82D6; }
+    .mod-green .mod-btn { background: #488361; }
+    .mod-gold .mod-btn { background: #AF7F29; }
+
+    /* Tab Pages */
+    .tab-page { display: none; }
+    .tab-page.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Schedule Tab */
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-h {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sched-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #FAF8F3;
+      border: 1px solid #EFEAE0;
+    }
+
+    .sched-time {
+      min-width: 56px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 5px 8px;
+      border-radius: 9px;
+      text-align: center;
+    }
+
+    .sched-info { flex: 1; }
+    .sched-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .sched-desc { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+
+    .sched-state {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .st-done { background: #E6F4EC; color: #2D7349; }
+    .st-wait { background: #FFF2E2; color: #B86414; }
+    .st-auto { background: #EEF3FE; color: #3468C0; }
+
+    /* Meeting Room Tab */
+    .room-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    canvas#roomCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      background: #F6EFE2;
+    }
+
+    .room-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .room-btn {
+      border: 1px solid var(--border);
+      background: #FAF8F3;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .room-btn.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #FAF8F3;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-row:last-child { margin-bottom: 0; }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      border: 2px solid #CFC6B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .check-row.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-row.checked .check-text {
+      text-decoration: line-through;
+      color: #9A9187;
+    }
+
+    .check-text {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(env(safe-area-inset-bottom, 10px) + 10px);
+      width: calc(100% - 32px);
+      max-width: 428px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      box-shadow: 0 10px 28px rgba(38, 30, 18, 0.12);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+
+    .nav-btn.active {
+      background: #EEF4FD;
+      color: #2C67C2;
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 16, 0.42);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px 18px calc(env(safe-area-inset-bottom, 14px) + 16px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 17px; font-weight: 800; }
+
+    .modal-close {
+      border: none;
+      background: #F3EFE6;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 700;
+      color: #5C5349;
+      cursor: pointer;
+    }
+
+    .modal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-item {
+      background: #FAF8F3;
+      border: 1px solid #EFEAE0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .modal-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px;
+      border-radius: 13px;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header>
-      <div class="title-wrap">
-        <div class="badge">ㅅ</div>
-        <div class="title-text">
-          <h1>정화 님 피클 회의실</h1>
-          <p id="clockText">심바 본부 · 오늘도 열일 중</p>
-        </div>
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">ㅅ</div>
+        <div class="brand-title">Simba Office</div>
       </div>
-      <div class="status-pill" id="modeBadge">💼 업무 모드</div>
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span id="liveDate">LIVE · 11.30</span>
+      </div>
     </header>
 
-    <div class="stage-wrap">
-      <canvas id="office"></canvas>
-    </div>
-
-    <div class="controls">
-      <button class="btn active" id="btnWork" onclick="setMode('work')">💼 자리 업무</button>
-      <button class="btn" id="btnMeeting" onclick="setMode('meeting')">🪑 회의 소집</button>
-      <button class="btn" id="btnSnack" onclick="setMode('snack')">🐟 간식 타임</button>
-    </div>
-
-    <div class="ticker" id="agentChips"></div>
-
-    <div class="info-card" id="infoCard">
-      <div class="info-left">
-        <div class="info-avatar" id="infoAvatar">🐱</div>
-        <div class="info-body">
-          <div class="info-name">
-            <span id="infoName">심바</span>
-            <span class="info-role" id="infoRole">총괄 반장</span>
+    <!-- HOME TAB -->
+    <main id="tab-home" class="tab-page active">
+      <section class="hero-card" id="heroCard" title="눌러서 심바 멘트 바꾸기">
+        <img class="hero-img" src="./simba-hero.png" alt="심바 오피스 일러스트" />
+        <div class="hero-bubble">
+          <div class="bubble-who"><span class="mini-siot">ㅅ</span> 심바</div>
+          <div class="bubble-msg" id="heroMsg">
+            오늘 리뷰 <span class="c-blue">5건</span> 예정, 쇼츠 <span class="c-orange">1편</span> 준비 끝!
           </div>
-          <p class="info-msg" id="infoMsg">캐릭터를 터치하면 지금 무슨 일을 하는지 알려드려요!</p>
+        </div>
+      </section>
+
+      <section class="kpi-bar">
+        <div class="kpi-item">
+          <div class="kpi-val c-green">5개</div>
+          <div class="kpi-lbl">정기 가동</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val">1편</div>
+          <div class="kpi-lbl">오늘 쇼츠</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val c-orange">5건</div>
+          <div class="kpi-lbl">리뷰 대기</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val c-purple">20,785P</div>
+          <div class="kpi-lbl">누적 적립</div>
+        </div>
+      </section>
+
+      <section class="grid-2x2">
+        <article class="mod-card mod-pink">
+          <div>
+            <div class="mod-top">
+              <div class="mod-title">✍️ 쿠팡 리뷰</div>
+              <span class="mod-badge">15:00 예정</span>
+            </div>
+            <div class="mod-body">
+              <div class="mini-row">
+                7회차 5건 순차 등록
+                <span class="mini-sub">매주 월·금 15시 자동</span>
+              </div>
+              <div class="mini-row">
+                누적 259건 완료
+                <span class="mini-sub">리뷰 포인트 20,785점</span>
+              </div>
+            </div>
+          </div>
+          <button class="mod-btn" onclick="openDetail('coupang')">
+            <span>상세 보기</span><span>→</span>
+          </button>
+        </article>
+
+        <article class="mod-card mod-blue">
+          <div>
+            <div class="mod-top">
+              <div class="mod-title">🎬 예능 쇼츠</div>
+              <span class="mod-badge">1편 완료</span>
+            </div>
+            <div class="mod-body">
+              <div class="mini-row">
+                깡촌캉스2 EP.2
+                <span class="mini-sub">하이라이트·대본 전달</span>
+              </div>
+              <div class="mini-row">
+                CapCut 웹 대기
+                <span class="mini-sub">매일 오전 10시 제작</span>
+              </div>
+            </div>
+          </div>
+          <button class="mod-btn" onclick="openDetail('shorts')">
+            <span>상세 보기</span><span>→</span>
+          </button>
+        </article>
+
+        <article class="mod-card mod-green">
+          <div>
+            <div class="mod-top">
+              <div class="mod-title">🐱 냥이 용품</div>
+              <span class="mod-badge">담김 2건</span>
+            </div>
+            <div class="mod-body">
+              <div class="mini-row">
+                블루펫 두부모래 8L×6
+                <span class="mini-sub">쿠폰가 18,500원</span>
+              </div>
+              <div class="mini-row">
+                마도로스펫 북어트릿
+                <span class="mini-sub">할인가 13,350원</span>
+              </div>
+            </div>
+          </div>
+          <button class="mod-btn" onclick="openDetail('cat')">
+            <span>상세 보기</span><span>→</span>
+          </button>
+        </article>
+
+        <article class="mod-card mod-gold">
+          <div>
+            <div class="mod-top">
+              <div class="mod-title">☀️ 모닝 &amp; 관리</div>
+              <span class="mod-badge">정상 가동</span>
+            </div>
+            <div class="mod-body">
+              <div class="mini-row">
+                부산 3~17℃ 맑음
+                <span class="mini-sub">미세먼지 좋음 · 운세 완료</span>
+              </div>
+              <div class="mini-row">
+                스팸 차단 2종 완료
+                <span class="mini-sub">공정위·금융권 두낫콜</span>
+              </div>
+            </div>
+          </div>
+          <button class="mod-btn" onclick="openDetail('morning')">
+            <span>상세 보기</span><span>→</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- SCHEDULE TAB -->
+    <main id="tab-schedule" class="tab-page">
+      <div class="section-card">
+        <div class="section-h">
+          <span>📅 오늘의 심바 일정</span>
+          <span style="font-size:12px;color:#7E756B;">11월 30일 (월)</span>
+        </div>
+        <div class="sched-list">
+          <div class="sched-item">
+            <div class="sched-time">08:00</div>
+            <div class="sched-info">
+              <div class="sched-title">☀️ 부산 아침 브리핑</div>
+              <div class="sched-desc">날씨 · 미세먼지 · 운세 · 쿠팡 점검</div>
+            </div>
+            <span class="sched-state st-done">완료</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">10:00</div>
+            <div class="sched-info">
+              <div class="sched-title">🎬 이슈 예능 쇼츠 준비</div>
+              <div class="sched-desc">깡촌캉스2 EP.2 세트 전달</div>
+            </div>
+            <span class="sched-state st-done">완료</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">15:00</div>
+            <div class="sched-info">
+              <div class="sched-title">✍️ 쿠팡 정기 리뷰 7회차</div>
+              <div class="sched-desc">장문 5건 시간차 순차 등록</div>
+            </div>
+            <span class="sched-state st-wait">예정</span>
+          </div>
         </div>
       </div>
+
+      <div class="section-card">
+        <div class="section-h">
+          <span>🔄 정기 자동 루틴</span>
+        </div>
+        <div class="sched-list">
+          <div class="sched-item">
+            <div class="sched-time">금 14:00</div>
+            <div class="sched-info">
+              <div class="sched-title">🐱 냥이 용품 주기 점검</div>
+              <div class="sched-desc">모래 · 사료 · 트릿 장바구니 확인</div>
+            </div>
+            <span class="sched-state st-auto">매주</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">기념일</div>
+            <div class="sched-info">
+              <div class="sched-title">🎂 가족 음력 생신 알림</div>
+              <div class="sched-desc">1주일 전 · 당일 오전 9시 알림</div>
+            </div>
+            <span class="sched-state st-auto">등록됨</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ROOM TAB -->
+    <main id="tab-room" class="tab-page">
+      <div class="room-wrap">
+        <div class="section-h" style="margin-bottom:8px;">
+          <span>🏢 라이브 회의실</span>
+          <span style="font-size:11.5px;color:#7E756B;">캐릭터를 톡톡 눌러보세요</span>
+        </div>
+        <canvas id="roomCanvas" width="420" height="300"></canvas>
+        <div class="room-controls">
+          <button class="room-btn active" onclick="setMode('work', this)">💻 자리 업무</button>
+          <button class="room-btn" onclick="setMode('meeting', this)">📢 회의 소집</button>
+          <button class="room-btn" onclick="setMode('snack', this)">☕ 간식 타임</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-h">
+          <span>✅ 오늘 체크리스트</span>
+        </div>
+        <div class="check-row checked" onclick="this.classList.toggle('checked')">
+          <div class="check-box">✓</div>
+          <div class="check-text">부산 아침 브리핑 &amp; 타로 카드 확인</div>
+        </div>
+        <div class="check-row checked" onclick="this.classList.toggle('checked')">
+          <div class="check-box">✓</div>
+          <div class="check-text">Simba Office 웹앱 오픈</div>
+        </div>
+        <div class="check-row" onclick="this.classList.toggle('checked')">
+          <div class="check-box">✓</div>
+          <div class="check-text">냥이 두부모래 · 북어트릿 주문 결정</div>
+        </div>
+        <div class="check-row" onclick="this.classList.toggle('checked')">
+          <div class="check-box">✓</div>
+          <div class="check-text">KT 무료 스팸차단 로그인 연결</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="ico">🏠</span>
+      <span>홈</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('schedule', this)">
+      <span class="ico">📅</span>
+      <span>일정</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('room', this)">
+      <span class="ico">🏢</span>
+      <span>회의실</span>
+    </button>
+  </nav>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeDetail()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">상세 정보</div>
+        <button class="modal-close" onclick="closeDetail()">✕</button>
+      </div>
+      <div class="modal-list" id="modalList"></div>
+      <a class="modal-link" id="modalLink" href="#" target="_blank" rel="noopener" style="display:none;">바로가기</a>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById('office');
-    const ctx = canvas.getContext('2d');
+    // Live Date
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    document.getElementById('liveDate').textContent = `LIVE · ${mm}.${dd}`;
 
-    let W = 400, H = 500, dpr = 1;
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = rect.width;
-      H = rect.height;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Hero Speech Rotation
+    const speeches = [
+      '오늘 리뷰 <span class="c-blue">5건</span> 예정, 쇼츠 <span class="c-orange">1편</span> 준비 끝!',
+      '쿠팡캐시 <span class="c-purple">1,000원</span> 대기 중 · 장바구니 확인 완료!',
+      '오늘 부산 <span class="c-green">맑음 17℃</span> · 미세먼지도 좋음이에요!',
+      '리뷰 포인트 <span class="c-purple">20,785점</span> 돌파! 열심히 모으는 중!'
+    ];
+    let spIdx = 0;
+    document.getElementById('heroCard').addEventListener('click', () => {
+      spIdx = (spIdx + 1) % speeches.length;
+      document.getElementById('heroMsg').innerHTML = speeches[spIdx];
+    });
+
+    // Tab Switching
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
-    window.addEventListener('resize', resize);
-    resize();
 
-    let mode = 'work'; // 'work' | 'meeting' | 'snack'
-    let selectedId = 'simba';
+    // Detail Modal Data
+    const DETAILS = {
+      coupang: {
+        title: '✍️ 쿠팡 정기 리뷰 현황',
+        items: [
+          '<b>다음 일정</b> · 오늘(11/30) 15:00 제7회차 5건 순차 등록',
+          '<b>누적 실적</b> · 259건 등록 완료 · 리뷰 포인트 20,785P',
+          '<b>작성 기준</b> · 700~1,000자 실사용 꿀팁 + 솔직한 단점',
+          '<b>보조 작업</b> · 네이버쇼핑 잔여 6건 · 다이소몰 50건 완료'
+        ]
+      },
+      shorts: {
+        title: '🎬 오늘의 이슈 예능 쇼츠',
+        items: [
+          '<b>선정 영상</b> · 뜬뜬 깡촌캉스2 EP.2 (유재석·이동욱·이상이)',
+          '<b>하이라이트</b> · ① 이상이 본가 클래스 "형" 호칭 ② 큰 칼 사과 주안상',
+          '<b>편집 대기</b> · CapCut 웹(chunsimba@gmail.com) 로그인 유지 중'
+        ],
+        linkText: '유튜브 원본 영상 보기',
+        linkUrl: 'https://www.youtube.com/watch?v=UhHfCPyZ8GM'
+      },
+      cat: {
+        title: '🐱 냥이 용품 장바구니',
+        items: [
+          '<b>블루펫 응고형 두부모래 8L×6</b> · 쿠폰가 18,500원',
+          '<b>마도로스펫 북어 트릿 120g</b> · 와우쿠폰 13,350원',
+          '<b>보유 쿠팡캐시</b> · 1,000원 (적용 시 1,000원 추가 할인)',
+          '<b>정기 점검</b> · 매주 금요일 오후 2시 자동 확인'
+        ]
+      },
+      morning: {
+        title: '☀️ 모닝 브리핑 & 생활 관리',
+        items: [
+          '<b>부산 날씨</b> · 3~17℃ 맑음 · 미세먼지/초미세먼지 좋음',
+          '<b>오늘의 타로</b> · I. 마법사 (정방향) · 시작과 실행의 날',
+          '<b>스팸전화 차단</b> · 공정위·금융권 두낫콜 전체 신청 완료',
+          '<b>남은 일</b> · KT 무료 스팸차단 로그인 · 보건복지부 퀴즈(오늘 마감)'
+        ]
+      }
+    };
+
+    function openDetail(key) {
+      const d = DETAILS[key];
+      document.getElementById('modalTitle').textContent = d.title;
+      document.getElementById('modalList').innerHTML = d.items.map(t => `<div class="modal-item">${t}</div>`).join('');
+      const link = document.getElementById('modalLink');
+      if (d.linkUrl) {
+        link.style.display = 'block';
+        link.textContent = d.linkText;
+        link.href = d.linkUrl;
+      } else {
+        link.style.display = 'none';
+      }
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeDetail() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    // Mini Live Meeting Room Canvas
+    const canvas = document.getElementById('roomCanvas');
+    const ctx = canvas.getContext('2d');
+    let roomMode = 'work';
+
+    const chars = [
+      { name: '심바', color: '#8A6BF4', ear: 'cat', desk: {x: 85, y: 76}, meet: {x: 165, y: 145}, snack: {x: 95, y: 242}, x: 85, y: 76, msg: '오늘도 열일 중!' },
+      { name: '부엉이', color: '#8C6E58', ear: 'owl', desk: {x: 210, y: 68}, meet: {x: 210, y: 122}, snack: {x: 165, y: 248}, x: 210, y: 68, msg: '부산 날씨 맑음!' },
+      { name: '토끼', color: '#F08DA9', ear: 'rabbit', desk: {x: 335, y: 76}, meet: {x: 255, y: 145}, snack: {x: 245, y: 242}, x: 335, y: 76, msg: '리뷰 15시 출동!' },
+      { name: '곰돌이', color: '#D69A5E', ear: 'bear', desk: {x: 85, y: 185}, meet: {x: 175, y: 185}, snack: {x: 315, y: 245}, x: 85, y: 185, msg: '쇼츠 대본 완료!' },
+      { name: '아기냥', color: '#F2B857', ear: 'cat', desk: {x: 335, y: 185}, meet: {x: 245, y: 185}, snack: {x: 365, y: 235}, x: 335, y: 185, msg: '모래 장바구니!' }
+    ];
+    let activeChar = chars[0];
     let tick = 0;
 
-    // 5명의 귀여운 동물 비서 캐릭터 (정화 님 실제 생활/업무 반영!)
-    const agents = [
-      {
-        id: 'simba',
-        name: '심바',
-        emoji: '🐱',
-        species: 'cat',
-        color: '#8b6eff',
-        earInner: '#f4b6d2',
-        role: '총괄 반장',
-        deskPos: { rx: 0.50, ry: 0.24 },
-        meetPos: { rx: 0.50, ry: 0.43 },
-        snackPos: { rx: 0.24, ry: 0.80 },
-        lines: {
-          work: ['정화 님 오늘 일정 체크 중!', '오늘 15시 쿠팡 리뷰 잊지 않았어요', '두낫콜 완료! 이제 스팸 줄어들 거예요'],
-          meeting: ['자, 다들 오늘 브리핑 시작합시다!', '정화 님 편하게 계시게 우리가 다 챙겨요!'],
-          snack: ['잠깐 쉬고 커피 한 잔~ ☕', '오늘도 수고 많으셨어요!']
-        }
-      },
-      {
-        id: 'owl',
-        name: '모닝 부엉이',
-        emoji: '🦉',
-        species: 'owl',
-        color: '#8d6e63',
-        earInner: '#ffe0b2',
-        role: '아침 브리핑·운세',
-        deskPos: { rx: 0.20, ry: 0.28 },
-        meetPos: { rx: 0.34, ry: 0.50 },
-        snackPos: { rx: 0.42, ry: 0.83 },
-        lines: {
-          work: ['부산 날씨 맑음! 일교차 14도 체크', '오늘 원숭이띠 귀인운 좋아요 ✨', '내일 아침 8시 브리핑 준비 중!'],
-          meeting: ['내일 아침 날씨도 미리 훑어뒀습니다!', '타로 카드 마법사 뽑아드렸죠 🃏'],
-          snack: ['따뜻한 유자차 한 잔 마셔야지 🍵', '밤새 안 춥게 외투 꼭 챙기세요']
-        }
-      },
-      {
-        id: 'rabbit',
-        name: '리뷰 토끼',
-        emoji: '🐰',
-        species: 'rabbit',
-        color: '#ff9ebb',
-        earInner: '#ffd6e5',
-        role: '리뷰 대필 작가',
-        deskPos: { rx: 0.80, ry: 0.28 },
-        meetPos: { rx: 0.66, ry: 0.50 },
-        snackPos: { rx: 0.58, ry: 0.82 },
-        lines: {
-          work: ['장문 800자 꿀팁 리뷰 작성 중 ✍️', '쿠팡 리뷰 2만점 돌파! 뿌듯해요', '오후 3시 7회차 후보 고르는 중!'],
-          meeting: ['단점까지 솔직히 써야 도움이 됐다 눌러요!', '오늘 3시에 5건 시간차로 올릴게요'],
-          snack: ['당근 케이크 타임 🥕🍰', '타자 치다 손목 한번 털어주기!']
-        }
-      },
-      {
-        id: 'bear',
-        name: '쇼츠 곰돌이',
-        emoji: '🐻',
-        species: 'bear',
-        color: '#c98a5b',
-        earInner: '#f5d2b3',
-        role: '이슈 예능 쇼츠',
-        deskPos: { rx: 0.20, ry: 0.69 },
-        meetPos: { rx: 0.37, ry: 0.61 },
-        snackPos: { rx: 0.74, ry: 0.80 },
-        lines: {
-          work: ['오늘 10시 깡촌캉스2 픽 완료! 🎬', '456만 뷰 급상승 클립 자막 따는 중', '캡컷 상단 카피 3종 다듬는 중!'],
-          meeting: ['요즘 유재석×이상이 케미가 완전 대세예요!', '영상 올려주시면 9:16 바로 잘라드릴게요'],
-          snack: ['꿀떡 한 입 먹고 편집해야지 🍯', '재밌는 예능 또 뜨면 바로 물어올게요']
-        }
-      },
-      {
-        id: 'kitten',
-        name: '냥집사 아기냥',
-        emoji: '🐈',
-        species: 'kitten',
-        color: '#f5b95b',
-        earInner: '#ffe5c4',
-        role: '냥이 용품 관리',
-        deskPos: { rx: 0.80, ry: 0.69 },
-        meetPos: { rx: 0.63, ry: 0.61 },
-        snackPos: { rx: 0.84, ry: 0.84 },
-        lines: {
-          work: ['두부모래·북어트릿 장바구니 대기 중 🐾', '북어트릿 420원 더 내려간 거 포착!', '냥이 사료 떨어질 틈 없이 체크!'],
-          meeting: ['두부모래 쿠폰 적용가 18,500원 대기 중이에요!', '트릿 오늘 10시 전이면 당일 도착인데~'],
-          snack: ['냐옹~ 북어 트릿 냄새 난다 🐟', '캣타워 위에서 낮잠 5분만... 💤']
-        }
-      }
-    ];
+    function setMode(m, btn) {
+      roomMode = m;
+      document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
 
-    agents.forEach((a, i) => {
-      a.x = W * a.deskPos.rx;
-      a.y = H * a.deskPos.ry;
-      a.tx = a.x;
-      a.ty = a.y;
-      a.bobOffset = i * 1.4;
-      a.msgIndex = 0;
-      a.bubble = a.lines.work[0];
-      a.bubbleTimer = 180 + i * 40;
+    canvas.addEventListener('click', (e) => {
+      const r = canvas.getBoundingClientRect();
+      const cx = (e.clientX - r.left) * (canvas.width / r.width);
+      const cy = (e.clientY - r.top) * (canvas.height / r.height);
+      let best = chars[0], bestD = 9999;
+      chars.forEach(c => {
+        const d = Math.hypot(c.x - cx, c.y - cy);
+        if (d < bestD) { bestD = d; best = c; }
+      });
+      if (bestD < 45) activeChar = best;
     });
 
-    // 하단 칩 렌더링
-    const chipsEl = document.getElementById('agentChips');
-    function renderChips() {
-      chipsEl.innerHTML = agents.map(a =>
-        `<button class="chip ${a.id === selectedId ? 'selected' : ''}" onclick="selectAgent('${a.id}')">${a.emoji} ${a.name}</button>`
-      ).join('');
-    }
-    renderChips();
+    function drawRoom() {
+      tick += 0.06;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    function updateInfoCard() {
-      const a = agents.find(x => x.id === selectedId) || agents[0];
-      document.getElementById('infoAvatar').textContent = a.emoji;
-      document.getElementById('infoName').textContent = a.name;
-      document.getElementById('infoRole').textContent = a.role;
-      document.getElementById('infoMsg').textContent = a.bubble;
-    }
+      // Warm wooden floor
+      ctx.fillStyle = '#F7F1E5';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    function selectAgent(id) {
-      selectedId = id;
-      const a = agents.find(x => x.id === id);
-      if (a) {
-        const list = a.lines[mode];
-        a.msgIndex = (a.msgIndex + 1) % list.length;
-        a.bubble = list[a.msgIndex];
-        a.bubbleTimer = 260;
-      }
-      renderChips();
-      updateInfoCard();
-    }
-
-    function setMode(nextMode) {
-      mode = nextMode;
-      document.getElementById('btnWork').classList.toggle('active', mode === 'work');
-      document.getElementById('btnMeeting').classList.toggle('active', mode === 'meeting');
-      document.getElementById('btnSnack').classList.toggle('active', mode === 'snack');
-      const labels = {
-        work: '💼 업무 모드',
-        meeting: '🪑 회의 중',
-        snack: '🐟 간식 타임'
-      };
-      document.getElementById('modeBadge').textContent = labels[mode];
-      agents.forEach((a, idx) => {
-        const list = a.lines[mode];
-        a.bubble = list[0];
-        a.bubbleTimer = 220 + idx * 30;
-      });
-      updateInfoCard();
-    }
-
-    // 시계 업데이트
-    function updateClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('clockText').textContent = `심바 본부 · ${hh}:${mm} 실시간 근무 중`;
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
-
-    // 캔버스 터치 이벤트
-    canvas.addEventListener('pointerdown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      let hit = null;
-      let minDist = 42;
-      agents.forEach(a => {
-        const d = Math.hypot(px - a.x, py - a.y);
-        if (d < minDist) {
-          minDist = d;
-          hit = a;
-        }
-      });
-      if (hit) {
-        selectAgent(hit.id);
-      }
-    });
-
-    // 그리기 유틸
-    function roundRect(x, y, w, h, r) {
+      // Rug under meeting table
+      ctx.fillStyle = '#ECE2D0';
       ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-    }
-
-    function drawFloor() {
-      // 따뜻한 마루/타일 배경
-      ctx.fillStyle = '#faf7ff';
-      ctx.fillRect(0, 0, W, H);
-
-      // 은은한 타일 그리드
-      ctx.strokeStyle = 'rgba(124, 92, 255, 0.06)';
-      ctx.lineWidth = 1;
-      const step = 28;
-      for (let x = 0; x < W; x += step) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = 0; y < H; y += step) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
-
-      // 상단 벽면 + 화이트보드
-      ctx.fillStyle = '#efe8ff';
-      ctx.fillRect(0, 0, W, 56);
-      ctx.fillStyle = '#e0d3fc';
-      ctx.fillRect(0, 54, W, 4);
-
-      // 화이트보드
-      const bw = Math.min(220, W * 0.56);
-      const bx = (W - bw) / 2;
-      ctx.fillStyle = '#ffffff';
-      roundRect(bx, 10, bw, 36, 8);
+      ctx.ellipse(210, 155, 78, 52, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#c5b3f3';
-      ctx.lineWidth = 2;
-      ctx.stroke();
 
-      ctx.fillStyle = '#5c46a8';
-      ctx.font = 'bold 11px -apple-system, sans-serif';
+      // Desks
+      const desks = [[52, 42, 66, 26], [177, 34, 66, 26], [302, 42, 66, 26], [52, 152, 66, 26], [302, 152, 66, 26]];
+      desks.forEach(([x, y, w, h]) => {
+        ctx.fillStyle = '#D9B88F';
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 8);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(x + 22, y + 6, 22, 12);
+      });
+
+      // Center Meeting Table
+      ctx.fillStyle = '#CFA77B';
+      ctx.beginPath();
+      ctx.ellipse(210, 155, 42, 26, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Snack bar at bottom
+      ctx.fillStyle = '#E6D6BE';
+      ctx.beginPath();
+      ctx.roundRect(40, 262, 340, 22, 10);
+      ctx.fill();
+      ctx.fillStyle = '#8C7A68';
+      ctx.font = 'bold 11px Pretendard, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('📋 오늘의 미션: 브리핑 · 쇼츠 · 쿠팡리뷰 7차', W / 2, 32);
+      ctx.fillText('☕ 카페 & 냥이 간식존', 210, 277);
 
-      // 화분 장식 (좌/우 상단)
-      drawPlant(26, 46);
-      drawPlant(W - 26, 46);
+      // Update & Draw Characters
+      chars.forEach((c, idx) => {
+        const t = c[roomMode];
+        c.x += (t.x - c.x) * 0.08;
+        c.y += (t.y - c.y) * 0.08;
+        const bob = Math.sin(tick + idx * 1.3) * 2.2;
 
-      // 간식 & 캣타워 코너 (하단)
-      ctx.fillStyle = '#fff3e6';
-      roundRect(14, H - 72, W - 28, 58, 16);
-      ctx.fill();
-      ctx.strokeStyle = '#f3d8bc';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#b47a44';
-      ctx.font = 'bold 10px -apple-system, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('☕ 카페 · 냥이 간식존', 26, H - 53);
-    }
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.08)';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y + 15, 13, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
 
-    function drawPlant(x, y) {
-      ctx.fillStyle = '#d98c5f';
-      roundRect(x - 10, y - 6, 20, 14, 4);
-      ctx.fill();
-      ctx.fillStyle = '#6ec287';
-      ctx.beginPath(); ctx.arc(x - 5, y - 11, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(x + 5, y - 11, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#52ad6d';
-      ctx.beginPath(); ctx.arc(x, y - 16, 7, 0, Math.PI * 2); ctx.fill();
-    }
+        // Ears
+        ctx.fillStyle = c.color;
+        if (c.ear === 'cat' || c.ear === 'owl') {
+          ctx.beginPath();
+          ctx.moveTo(c.x - 11, c.y - 6 + bob); ctx.lineTo(c.x - 6, c.y - 20 + bob); ctx.lineTo(c.x - 1, c.y - 10 + bob);
+          ctx.moveTo(c.x + 11, c.y - 6 + bob); ctx.lineTo(c.x + 6, c.y - 20 + bob); ctx.lineTo(c.x + 1, c.y - 10 + bob);
+          ctx.fill();
+        } else if (c.ear === 'rabbit') {
+          ctx.beginPath();
+          ctx.ellipse(c.x - 6, c.y - 18 + bob, 4, 10, -0.1, 0, Math.PI * 2);
+          ctx.ellipse(c.x + 6, c.y - 18 + bob, 4, 10, 0.1, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(c.x - 10, c.y - 12 + bob, 5.5, 0, Math.PI * 2);
+          ctx.arc(c.x + 10, c.y - 12 + bob, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-    function drawDesk(rx, ry, label) {
-      const x = W * rx;
-      const y = H * ry;
-      // 책상 그림자
-      ctx.fillStyle = 'rgba(124, 92, 255, 0.08)';
-      roundRect(x - 36, y + 6, 72, 30, 10);
-      ctx.fill();
-      // 책상 상판
-      ctx.fillStyle = '#fff6ea';
-      roundRect(x - 36, y - 4, 72, 30, 10);
-      ctx.fill();
-      ctx.strokeStyle = '#e6cfb3';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
+        // Body
+        ctx.beginPath();
+        ctx.arc(c.x, c.y + bob, 14, 0, Math.PI * 2);
+        ctx.fill();
 
-      // 노트북/모니터
-      ctx.fillStyle = '#4f446b';
-      roundRect(x - 13, y - 14, 26, 16, 4);
-      ctx.fill();
-      ctx.fillStyle = (tick % 60 < 30) ? '#b7f4ff' : '#d5c7ff';
-      roundRect(x - 10, y - 11, 20, 10, 2);
-      ctx.fill();
+        // Eyes & Cheeks
+        ctx.fillStyle = '#221E1A';
+        ctx.beginPath();
+        ctx.arc(c.x - 4.5, c.y - 1 + bob, 1.8, 0, Math.PI * 2);
+        ctx.arc(c.x + 4.5, c.y - 1 + bob, 1.8, 0, Math.PI * 2);
+        ctx.fill();
 
-      // 작은 커피잔
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(x + 22, y + 7, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#8b5a2b';
-      ctx.beginPath(); ctx.arc(x + 22, y + 7, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FF9EB5';
+        ctx.beginPath();
+        ctx.arc(c.x - 8, c.y + 3 + bob, 2.5, 0, Math.PI * 2);
+        ctx.arc(c.x + 8, c.y + 3 + bob, 2.5, 0, Math.PI * 2);
+        ctx.fill();
 
-      if (label) {
-        ctx.fillStyle = '#8e84a8';
-        ctx.font = 'bold 9.5px -apple-system, sans-serif';
+        // Nameplate
+        ctx.fillStyle = '#4A4036';
+        ctx.font = 'bold 10px Pretendard, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(label, x, y + 36);
-      }
-    }
-
-    function drawMeetingTable() {
-      const cx = W * 0.50;
-      const cy = H * 0.52;
-      const tw = Math.min(164, W * 0.44);
-      const th = 72;
-
-      // 카펫
-      ctx.fillStyle = 'rgba(124, 92, 255, 0.07)';
-      roundRect(cx - tw * 0.68, cy - th * 0.85, tw * 1.36, th * 1.7, 28);
-      ctx.fill();
-
-      // 의자 5개 (테이블 주변)
-      const chairs = [
-        [cx, cy - th / 2 - 12],
-        [cx - tw * 0.36, cy - th / 2 + 6],
-        [cx + tw * 0.36, cy - th / 2 + 6],
-        [cx - tw * 0.30, cy + th / 2 + 12],
-        [cx + tw * 0.30, cy + th / 2 + 12]
-      ];
-      chairs.forEach(([chx, chy]) => {
-        ctx.fillStyle = '#d9ccff';
-        ctx.beginPath(); ctx.arc(chx, chy, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(c.name, c.x, c.y + 27);
       });
 
-      // 회의실 큰 책상 그림자
-      ctx.fillStyle = 'rgba(92, 70, 168, 0.12)';
-      roundRect(cx - tw / 2, cy - th / 2 + 6, tw, th, 22);
-      ctx.fill();
-
-      // 회의실 큰 책상
-      ctx.fillStyle = '#ffffff';
-      roundRect(cx - tw / 2, cy - th / 2, tw, th, 22);
-      ctx.fill();
-      ctx.strokeStyle = '#d4c4fb';
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-
-      // 테이블 위 안건 서류 & 노트북
-      ctx.fillStyle = '#f4f0ff';
-      roundRect(cx - 22, cy - 14, 44, 28, 6);
-      ctx.fill();
-      ctx.fillStyle = '#7c5cff';
-      ctx.font = 'bold 10px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('회의실', cx, cy + 4);
-    }
-
-    function drawAnimal(a) {
-      const moving = Math.hypot(a.tx - a.x, a.ty - a.y) > 1.5;
-      const bob = moving
-        ? Math.abs(Math.sin(tick * 0.25 + a.bobOffset)) * 4
-        : Math.sin(tick * 0.08 + a.bobOffset) * 1.6;
-      const x = a.x;
-      const y = a.y - bob;
-
-      // 선택 표시 링
-      if (a.id === selectedId) {
-        ctx.strokeStyle = '#7c5cff';
-        ctx.lineWidth = 2;
+      // Active speech bubble
+      if (activeChar) {
+        const bx = Math.min(Math.max(activeChar.x, 65), 355);
+        const by = Math.max(activeChar.y - 34, 24);
+        ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.ellipse(a.x, a.y + 15, 19, 8, 0, 0, Math.PI * 2);
+        ctx.roundRect(bx - 52, by - 14, 104, 22, 9);
+        ctx.fill();
+        ctx.strokeStyle = '#E2D8C8';
+        ctx.lineWidth = 1;
         ctx.stroke();
+        ctx.fillStyle = '#2A2520';
+        ctx.font = 'bold 10.5px Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(activeChar.msg, bx, by + 1);
       }
 
-      // 바닥 그림자
-      ctx.fillStyle = 'rgba(42, 36, 56, 0.13)';
-      ctx.beginPath();
-      ctx.ellipse(a.x, a.y + 14, 14, 5.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 귀 그리기 (종별)
-      ctx.fillStyle = a.color;
-      if (a.species === 'rabbit') {
-        // 토끼 긴 귀
-        roundRect(x - 10, y - 28, 7, 17, 4); ctx.fill();
-        roundRect(x + 3, y - 28, 7, 17, 4); ctx.fill();
-        ctx.fillStyle = a.earInner;
-        roundRect(x - 8, y - 25, 3, 11, 2); ctx.fill();
-        roundRect(x + 5, y - 25, 3, 11, 2); ctx.fill();
-      } else if (a.species === 'bear') {
-        // 곰돌이 둥근 귀
-        ctx.beginPath(); ctx.arc(x - 11, y - 13, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(x + 11, y - 13, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = a.earInner;
-        ctx.beginPath(); ctx.arc(x - 11, y - 13, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(x + 11, y - 13, 3, 0, Math.PI * 2); ctx.fill();
-      } else if (a.species === 'owl') {
-        // 부엉이 귀깃
-        ctx.beginPath();
-        ctx.moveTo(x - 13, y - 8); ctx.lineTo(x - 15, y - 19); ctx.lineTo(x - 5, y - 13); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(x + 13, y - 8); ctx.lineTo(x + 15, y - 19); ctx.lineTo(x + 5, y - 13); ctx.fill();
-      } else {
-        // 고양이 뾰족 귀
-        ctx.beginPath();
-        ctx.moveTo(x - 13, y - 6); ctx.lineTo(x - 11, y - 20); ctx.lineTo(x - 2, y - 13); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(x + 13, y - 6); ctx.lineTo(x + 11, y - 20); ctx.lineTo(x + 2, y - 13); ctx.fill();
-        ctx.fillStyle = a.earInner;
-        ctx.beginPath();
-        ctx.moveTo(x - 10, y - 8); ctx.lineTo(x - 9.5, y - 16); ctx.lineTo(x - 4, y - 11); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(x + 10, y - 8); ctx.lineTo(x + 9.5, y - 16); ctx.lineTo(x + 4, y - 11); ctx.fill();
-      }
-
-      // 통통한 몸+머리 실루엣
-      ctx.fillStyle = a.color;
-      ctx.beginPath();
-      ctx.arc(x, y, 15, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 볼터치
-      ctx.fillStyle = 'rgba(255, 140, 170, 0.45)';
-      ctx.beginPath(); ctx.arc(x - 8, y + 3, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(x + 8, y + 3, 3, 0, Math.PI * 2); ctx.fill();
-
-      // 눈 (가끔 깜빡임)
-      const blink = ((tick + Math.floor(a.bobOffset * 20)) % 150) < 6;
-      ctx.fillStyle = '#251e35';
-      if (blink) {
-        ctx.fillRect(x - 7, y - 2, 4, 1.5);
-        ctx.fillRect(x + 3, y - 2, 4, 1.5);
-      } else {
-        ctx.beginPath(); ctx.arc(x - 5, y - 2, 2.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(x + 5, y - 2, 2.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(x - 5.6, y - 2.7, 0.8, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(x + 4.4, y - 2.7, 0.8, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // 코/부리
-      if (a.species === 'owl') {
-        ctx.fillStyle = '#ffb300';
-        ctx.beginPath();
-        ctx.moveTo(x - 2.5, y + 1); ctx.lineTo(x + 2.5, y + 1); ctx.lineTo(x, y + 4.5); ctx.fill();
-      } else {
-        ctx.fillStyle = '#3b2e4a';
-        ctx.beginPath(); ctx.arc(x, y + 2, 1.8, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // 이름표
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      const tagW = ctx.measureText(a.name).width + 12;
-      roundRect(x - tagW / 2, a.y + 17, tagW, 15, 7);
-      ctx.fill();
-      ctx.fillStyle = '#3a2f56';
-      ctx.font = 'bold 9.5px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(a.name, x, a.y + 27.5);
+      requestAnimationFrame(drawRoom);
     }
-
-    function drawBubble(a) {
-      if (a.bubbleTimer <= 0 && a.id !== selectedId) return;
-      ctx.font = '600 10.5px -apple-system, sans-serif';
-      const padX = 9;
-      const text = a.bubble;
-      const tw = Math.min(185, ctx.measureText(text).width + padX * 2);
-      const bx = Math.max(8, Math.min(W - tw - 8, a.x - tw / 2));
-      const by = Math.max(8, a.y - 52);
-
-      ctx.fillStyle = a.id === selectedId ? '#7c5cff' : '#ffffff';
-      roundRect(bx, by, tw, 24, 10);
-      ctx.fill();
-      if (a.id !== selectedId) {
-        ctx.strokeStyle = '#dfd4f8';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = a.id === selectedId ? '#ffffff' : '#352c4d';
-      ctx.textAlign = 'left';
-      ctx.fillText(text, bx + padX, by + 15.5, tw - padX * 2);
-    }
-
-    function loop() {
-      tick++;
-      drawFloor();
-
-      // 개별 책상 5개 배치
-      drawDesk(0.50, 0.24, '총괄석');
-      drawDesk(0.20, 0.28, '브리핑석');
-      drawDesk(0.80, 0.28, '리뷰석');
-      drawDesk(0.20, 0.69, '쇼츠석');
-      drawDesk(0.80, 0.69, '냥이석');
-
-      // 중앙 회의실
-      drawMeetingTable();
-
-      // 캐릭터 위치 업데이트
-      agents.forEach(a => {
-        const target = mode === 'work' ? a.deskPos : (mode === 'meeting' ? a.meetPos : a.snackPos);
-        // 작업 모드에서도 살짝씩 돌아다니거나 꼼지락거리게!
-        if (tick % 240 === 0 && Math.random() < 0.45 && mode === 'work') {
-          a.tx = W * target.rx + (Math.random() - 0.5) * 26;
-          a.ty = H * target.ry + 22 + (Math.random() - 0.5) * 14;
-        } else if (mode !== 'work' || Math.hypot(a.tx - W * target.rx, a.ty - (H * target.ry + 22)) > 40) {
-          a.tx = W * target.rx;
-          a.ty = H * target.ry + (mode === 'work' ? 22 : 0);
-        }
-
-        a.x += (a.tx - a.x) * 0.06;
-        a.y += (a.ty - a.y) * 0.06;
-
-        if (a.bubbleTimer > 0) a.bubbleTimer--;
-        if (tick % 320 === 0 && Math.random() < 0.4) {
-          const list = a.lines[mode];
-          a.msgIndex = (a.msgIndex + 1) % list.length;
-          a.bubble = list[a.msgIndex];
-          a.bubbleTimer = 180;
-          if (a.id === selectedId) updateInfoCard();
-        }
-      });
-
-      // y좌표 순으로 정렬해서 겹침 자연스럽게 그리기
-      const sorted = [...agents].sort((a, b) => a.y - b.y);
-      sorted.forEach(drawAnimal);
-      sorted.forEach(drawBubble);
-
-      requestAnimationFrame(loop);
-    }
-
-    updateInfoCard();
-    loop();
+    drawRoom();
   </script>
 </body>
 </html>
