@@ -763,7 +763,40 @@
     <main id="tab-schedule" class="tab-page">
       <div class="section-card">
         <div class="section-h">
-          <span>📅 오늘의 심바 일정</span>
+          <span>📆 구글 캘린더 · 할 일</span>
+          <span style="font-size:12px;color:#7E756B;">연동됨</span>
+        </div>
+        <div class="sched-list" id="calList">
+          <div class="sched-item">
+            <div class="sched-time">오늘 11.30</div>
+            <div class="sched-info">
+              <div class="sched-title">✅ 구글 할 일 마감 4건</div>
+              <div class="sched-desc">휴무자 청약이관건 확인 · 처리중 확인 · AI베프 · 팩스함</div>
+            </div>
+            <span class="sched-state st-wait">오늘</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">12.04 (금)</div>
+            <div class="sched-info">
+              <div class="sched-title">🍽️ 치파파</div>
+              <div class="sched-desc">개인일정 · 종일 (구글 캘린더 연동)</div>
+            </div>
+            <span class="sched-state st-auto">D-4</span>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">12.25 (금)</div>
+            <div class="sched-info">
+              <div class="sched-title">🥬 김장</div>
+              <div class="sched-desc">크리스마스 · 종일</div>
+            </div>
+            <span class="sched-state st-auto">예정</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-h">
+          <span>📅 오늘의 심바 루틴</span>
           <span style="font-size:12px;color:#7E756B;">11월 30일 (월)</span>
         </div>
         <div class="sched-list">
@@ -945,6 +978,21 @@
           Object.keys(d.details).forEach(k => {
             if (DETAILS[k]) DETAILS[k] = { ...DETAILS[k], ...d.details[k] };
           });
+        }
+        if (Array.isArray(d.calendar)) {
+          const calEl = document.getElementById('calList');
+          if (calEl) {
+            calEl.innerHTML = d.calendar.map(ev => `
+              <div class="sched-item">
+                <div class="sched-time">${ev.date}</div>
+                <div class="sched-info">
+                  <div class="sched-title">${ev.title}</div>
+                  <div class="sched-desc">${ev.desc}</div>
+                </div>
+                <span class="sched-state ${ev.style || 'st-auto'}">${ev.badge || '예정'}</span>
+              </div>
+            `).join('');
+          }
         }
       } catch (e) {}
     }
