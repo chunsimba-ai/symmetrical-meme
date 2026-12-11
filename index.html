@@ -974,11 +974,8 @@
     document.getElementById('liveDate').textContent = `LIVE · ${mm}.${dd}`;
 
     // Hero Speech Rotation
-    const speeches = [
-      '오늘 리뷰 <span class="c-blue">5건</span> 예정, 쇼츠 <span class="c-orange">1편</span> 준비 끝!',
-      '쿠팡캐시 <span class="c-purple">1,000원</span> 대기 중 · 장바구니 확인 완료!',
-      '오늘 부산 <span class="c-green">맑음 17℃</span> · 미세먼지도 좋음이에요!',
-      '리뷰 포인트 <span class="c-purple">20,785점</span> 돌파! 열심히 모으는 중!'
+    let speeches = [
+      '오늘 일정을 불러오는 중이에요!'
     ];
     let spIdx = 0;
     document.getElementById('heroCard').addEventListener('click', () => {
@@ -992,9 +989,14 @@
         if (!res.ok) return;
         const d = await res.json();
         if (d.updated) document.getElementById('liveDate').textContent = `LIVE · ${d.updated}`;
-        if (d.headline) {
-          speeches[0] = d.headline;
-          if (spIdx === 0) document.getElementById('heroMsg').textContent = d.headline;
+        const nextSpeeches = [];
+        if (d.headline) nextSpeeches.push(d.headline);
+        if (d.weather) nextSpeeches.push(d.weather);
+        if (d.points) nextSpeeches.push(`누적 리뷰 포인트 <span class="c-purple">${d.points}</span> 달성!`);
+        if (nextSpeeches.length) {
+          speeches = nextSpeeches;
+          if (spIdx >= speeches.length) spIdx = 0;
+          document.getElementById('heroMsg').innerHTML = speeches[spIdx];
         }
         if (d.points) document.getElementById('kpiPoints').textContent = d.points;
         if (d.kpi) {
@@ -1094,11 +1096,8 @@
         linkUrl: 'https://www.youtube.com/watch?v=UhHfCPyZ8GM'
       },
       cat: {
-        title: '🐱 냥이 용품 장바구니',
+        title: '🐱 냥이 용품 현황',
         items: [
-          '<b>블루펫 응고형 두부모래 8L×6</b> · 쿠폰가 18,500원',
-          '<b>마도로스펫 북어 트릿 120g</b> · 와우쿠폰 13,350원',
-          '<b>보유 쿠팡캐시</b> · 1,000원 (적용 시 1,000원 추가 할인)',
           '<b>정기 점검</b> · 매주 금요일 오후 2시 자동 확인'
         ]
       },
