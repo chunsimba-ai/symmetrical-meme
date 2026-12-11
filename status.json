@@ -163,5 +163,35 @@
    ]
   }
  },
- "url": "https://chunsimba-ai.github.io/symmetrical-meme/"
+ "url": "https://chunsimba-ai.github.io/symmetrical-meme/",
+ "todos": [
+  {
+   "id": "ncsi",
+   "text": "NCSI 잠금화면 포스터 골라서 5층 본부 제출 (오늘 마감)"
+  },
+  {
+   "id": "gul",
+   "text": "지니집 굴 주문 — 2시 전에 직접 넣기"
+  },
+  {
+   "id": "widget",
+   "text": "짱구 위젯 새 코드 넣고 적용 확인"
+  },
+  {
+   "id": "task1",
+   "text": "휴무자 청약이관건 확인 (구글 할 일)"
+  },
+  {
+   "id": "task2",
+   "text": "휴무자 처리중 확인 (구글 할 일)"
+  },
+  {
+   "id": "task3",
+   "text": "AI베프 (구글 할 일)"
+  },
+  {
+   "id": "task4",
+   "text": "팩스함 (구글 할 일)"
+  }
+ ]
 }

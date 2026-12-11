@@ -1132,44 +1132,47 @@
       document.getElementById('modalBackdrop').classList.remove('open');
     }
 
-    // Checklist (Google Tasks + Custom Local Todos)
-    const defaultTodos = [
-      { id: 't1', text: '휴무자 청약이관건 확인 (구글 할 일)', done: false },
-      { id: 't2', text: '휴무자 처리중 확인 (구글 할 일)', done: false },
-      { id: 't3', text: 'AI베프 (구글 할 일)', done: false },
-      { id: 't4', text: '팩스함 (구글 할 일)', done: false },
-      { id: 't5', text: '냥이 두부모래 · 북어트릿 주문 결정', done: false },
-      { id: 't6', text: 'KT 무료 스팸차단 로그인 연결', done: false }
-    ];
+    // Checklist — status.json의 todos(매일 자동 갱신) + 직접 추가한 할 일
+    const DONE_KEY = 'shinchan_todo_done_v1';
+    const CUSTOM_KEY = 'shinchan_custom_todos_v1';
 
-    function loadTodos() {
-      try {
-        const saved = localStorage.getItem('simba_todos_v1');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return defaultTodos;
-    }
+    let doneMap = {};
+    let customs = [];
+    let serverTodos = [];
 
-    let todos = loadTodos();
+    try { doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { doneMap = {}; }
+    try { customs = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]') || []; } catch (e) { customs = []; }
+    // 예전 위젯 체크리스트에서 직접 추가해 둔 항목은 한 번만 옮겨 온다
+    try {
+      if (!localStorage.getItem(CUSTOM_KEY)) {
+        const old = JSON.parse(localStorage.getItem('simba_todos_v1') || '[]');
+        const moved = (Array.isArray(old) ? old : []).filter((t) => t && String(t.id).indexOf('c_') === 0);
+        if (moved.length) { customs = moved.map((t) => ({ id: t.id, text: t.text })); }
+      }
+    } catch (e) {}
 
-    function saveTodos() {
-      try { localStorage.setItem('simba_todos_v1', JSON.stringify(todos)); } catch (e) {}
-    }
+    function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(doneMap)); } catch (e) {} }
+    function saveCustoms() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customs)); } catch (e) {} }
 
     function renderTodos() {
       const el = document.getElementById('todoList');
       if (!el) return;
-      el.innerHTML = todos.map((t, i) => `
-        <div class="check-row ${t.done ? 'checked' : ''}" onclick="toggleTodo(${i})">
+      const all = serverTodos.concat(customs);
+      if (!all.length) {
+        el.innerHTML = '<div class="check-row"><div class="check-text" style="color:#8A8072;">오늘 할 일을 불러오는 중이에요…</div></div>';
+        return;
+      }
+      el.innerHTML = all.map((t) => `
+        <div class="check-row ${doneMap[t.id] ? 'checked' : ''}" onclick="toggleTodo('${t.id}')">
           <div class="check-box">✓</div>
           <div class="check-text">${t.text}</div>
         </div>
       `).join('');
     }
 
-    function toggleTodo(i) {
-      todos[i].done = !todos[i].done;
-      saveTodos();
+    function toggleTodo(id) {
+      doneMap[id] = !doneMap[id];
+      saveDone();
       renderTodos();
     }
 
@@ -1177,9 +1180,23 @@
       const inp = document.getElementById('todoInput');
       const val = (inp.value || '').trim();
       if (!val) return;
-      todos.unshift({ id: 'c_' + Date.now(), text: val, done: false });
+      customs.unshift({ id: 'c_' + Date.now(), text: val });
       inp.value = '';
-      saveTodos();
+      saveCustoms();
+      renderTodos();
+    }
+
+    async function loadServerTodos() {
+      try {
+        const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
+        const data = await res.json();
+        if (Array.isArray(data.todos)) {
+          serverTodos = data.todos.map((t, i) => ({
+            id: t.id || ('s' + i + '_' + String(t.text).slice(0, 20)),
+            text: t.text
+          }));
+        }
+      } catch (e) {}
       renderTodos();
     }
 
@@ -1187,6 +1204,7 @@
       if (e.key === 'Enter') addCustomTodo();
     });
     renderTodos();
+    loadServerTodos();
   </script>
 </body>
 </html>
